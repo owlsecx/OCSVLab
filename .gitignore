@@ -1,0 +1,20 @@
+# Go build output
+/ocsvlab
+/OCSVLab
+*.exe
+*.test
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# OCSVLab runtime files
+.ocsvlab.json
+.ocsvlab_history.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OCSVLab
+Comment=CSV/TSV data lab — schema, filter, stats, group-by, quality and conversion
+Exec=OCSVLab
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OCore;
+Keywords=OCSVLab;owlsec;security;csv;tsv;data;filter;stats;groupby;sql;convert;
+StartupNotify=true
