@@ -17,7 +17,7 @@ import (
 
 const (
 	appName    = "OCSVLab"
-	appVersion = "1.0.1"
+	appVersion = "1.0"
 	appAuthor  = "khaled.s.haddad"
 	appWebsite = "owlsec.org"
 	appTagline = "CSV / TSV Data Lab"
