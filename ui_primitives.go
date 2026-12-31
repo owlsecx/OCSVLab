@@ -21,9 +21,9 @@ func section(title string) {
 	fmt.Println(color("  ┌─ "+title, cYellow+cBold))
 }
 
-func okMsg(msg string)   { fmt.Printf("  %s %s\n", color("[✔]", cGreen), color(msg, cWhite)) }
+func okMsg(msg string) { fmt.Printf("  %s %s\n", color("[✔]", cGreen), color(msg, cWhite)) }
 
-func errMsg(msg string)  { fmt.Printf("  %s %s\n", color("[✘]", cRed+cBold), color(msg, cWhite)) }
+func errMsg(msg string) { fmt.Printf("  %s %s\n", color("[✘]", cRed+cBold), color(msg, cWhite)) }
 
 func warnMsg(msg string) { fmt.Printf("  %s %s\n", color("[!]", cOrange), color(msg, cOrange)) }
 

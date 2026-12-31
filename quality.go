@@ -13,19 +13,16 @@ func qualityReport(d *dataset) *Report {
 	r.Add("Columns", strconv.Itoa(len(d.Header)))
 	r.AddHL("Rows", strconv.Itoa(len(d.Rows)))
 	// ragged rows
-	ragged := 0
-	for _, row := range d.Rows {
-		nonEmpty := len(row)
-		for nonEmpty > len(d.Header) && row[nonEmpty-1] == "" {
-			nonEmpty--
-		}
-		if nonEmpty > len(d.Header) {
-			ragged++
-		}
+	if d.Long > 0 {
+		r.AddFinding(Finding{ID: "CSV-RAGGED", Severity: SevMedium, Title: fmt.Sprintf("%d row(s) have more fields than the header", d.Long),
+			Subject: d.Source, Description: "Extra fields suggest an unescaped delimiter inside a value; they are kept in columns named extra….", Remediation: "Quote values that contain the delimiter."})
 	}
-	if ragged > 0 {
-		r.AddFinding(Finding{ID: "CSV-RAGGED", Severity: SevMedium, Title: fmt.Sprintf("%d row(s) have more fields than the header", ragged),
-			Subject: d.Source, Description: "Extra fields suggest an unescaped delimiter inside a value.", Remediation: "Quote values that contain the delimiter."})
+	if d.Short > 0 {
+		r.AddFinding(Finding{ID: "CSV-SHORT", Severity: SevMedium, Title: fmt.Sprintf("%d row(s) have fewer fields than the header", d.Short),
+			Subject: d.Source, Description: "The missing fields are read as empty.", Remediation: "Write every field, also the empty ones."})
+	}
+	if bad := strings.Count(strings.Join(d.Header, ""), "\uFFFD"); bad > 0 {
+		r.AddFinding(Finding{ID: "CSV-ENCODING", Severity: SevMedium, Title: "The header is no valid UTF-8", Subject: d.Source})
 	}
 	// duplicate / empty header names
 	seen := map[string]int{}

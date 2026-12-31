@@ -35,6 +35,9 @@ func parseFilter(d *dataset, expr string) ([]predicate, string, error) {
 			return nil, "", fmt.Errorf("unknown column %q", m[1])
 		}
 		op := m[2]
+		if strings.ContainsAny(m[3][:min(1, len(m[3]))], "<>=!~") {
+			return nil, "", fmt.Errorf("cannot parse condition %q (one operator: = != > < >= <= ~)", p)
+		}
 		if op == "=" {
 			op = "=="
 		}

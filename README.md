@@ -4,17 +4,17 @@
 schema · filter · sort · dedupe · statistics · group-by · data quality · convert</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-OCore-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OCore"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.21+"/>
-  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OCore-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OCSVLab/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OCSVLab/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -70,6 +70,8 @@ hands me before I trust a single number in it.
 - **Convert & export** — JSON, Markdown, reselected CSV; TXT/JSON/MD/CSV reports,
   clipboard, history and settings.
 - **Robust parsing** — rows with the wrong field count are padded/kept, not dropped.
+- **HTML report** with `--save report.html`
+- **No value gets lost** — fields beyond the header get a column of their own, short rows are reported
 
 ---
 
@@ -84,7 +86,7 @@ hands me before I trust a single number in it.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OCSVLab` from the
-[v1.0 release](https://github.com/owlsecx/OCSVLab/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OCSVLab/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OCSVLab
@@ -151,6 +153,7 @@ render.go
 settings.go
 stats.go
 ui_primitives.go
+html.go, htmlreport.go   HTML report
 ```
 
 ---

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/csv"
 	"errors"
 	"fmt"
@@ -11,11 +12,12 @@ import (
 )
 
 type dataset struct {
-	Header []string
-	Rows   [][]string
-	Delim  rune
-	DelimN string
-	Source string
+	Long, Short int // rows with more or fewer fields than the header
+	Header      []string
+	Rows        [][]string
+	Delim       rune
+	DelimN      string
+	Source      string
 }
 
 func detectDelim(sample string) (rune, string) {
@@ -62,8 +64,16 @@ func loadDataset(path string) (*dataset, error) {
 	if err != nil {
 		return nil, err
 	}
-	if len(data) == 0 {
+	if len(bytes.TrimSpace(data)) == 0 {
 		return nil, errors.New("file is empty")
+	}
+	data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
+	head := data
+	if len(head) > 65536 {
+		head = head[:65536]
+	}
+	if bytes.IndexByte(head, 0) >= 0 {
+		return nil, errors.New("not a text file (it holds zero bytes)")
 	}
 	d, name := delimRune()
 	if d == 0 {
@@ -95,9 +105,31 @@ func loadDataset(path string) (*dataset, error) {
 		ds.Header = recs[0]
 		ds.Rows = recs[1:]
 	}
-	// normalise ragged rows to the header width
+	// normalise ragged rows to the header width; fields beyond it get a column of
+	// their own, so that no value is lost
 	w := len(ds.Header)
+	for _, row := range ds.Rows {
+		n := len(row)
+		for n > len(ds.Header) && strings.TrimSpace(row[n-1]) == "" {
+			n--
+		}
+		switch {
+		case n > len(ds.Header):
+			ds.Long++
+		case len(row) < len(ds.Header):
+			ds.Short++
+		}
+		if n > w {
+			w = n
+		}
+	}
+	for i := len(ds.Header); i < w; i++ {
+		ds.Header = append(ds.Header, "extra"+strconv.Itoa(i+1))
+	}
 	for i := range ds.Rows {
+		if len(ds.Rows[i]) > w {
+			ds.Rows[i] = ds.Rows[i][:w]
+		}
 		for len(ds.Rows[i]) < w {
 			ds.Rows[i] = append(ds.Rows[i], "")
 		}

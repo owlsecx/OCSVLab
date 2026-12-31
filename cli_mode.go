@@ -37,7 +37,7 @@ func cliUsage() {
 	u.F("--out FILE", "Write the result rows to a file")
 	u.H("Output")
 	u.F("--json", "Print the report as JSON")
-	u.F("--save FILE", "Save the report (.json/.md/.csv)")
+	u.F("--save FILE", "Save as .txt .json .md .csv .html")
 	u.F("--no-color", "Disable ANSI colours")
 	u.F("--version", "Show version")
 }
@@ -148,6 +148,9 @@ func cliMain(args []string) int {
 		h, pr := previewTable(d.Header, d.Rows, CFG.Preview)
 		r := newReport("Preview", file)
 		r.SetTable(h, pr)
+		if format != "" || out != "" {
+			return emit(r, h, pr)
+		}
 		return cliFinish(r, nil, jsonOut, saveFile)
 	case selectC != "":
 		var idx []int

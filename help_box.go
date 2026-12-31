@@ -15,13 +15,13 @@ func (h helpBox) Line(content string) {
 	fmt.Println(color("║", cCyan) + padRight(content, h.inner) + color("║", cCyan))
 }
 
-func (h helpBox) Sep()         { fmt.Println(color("╠"+strings.Repeat("═", h.inner)+"╣", cCyan)) }
+func (h helpBox) Sep() { fmt.Println(color("╠"+strings.Repeat("═", h.inner)+"╣", cCyan)) }
 
 func (h helpBox) Hdr(t string) { h.Line(color(" ◈  "+t, cBold+cWhite)); h.Line("") }
 
 func (h helpBox) Row(t string) { h.Line(color("  "+t, cDim)) }
 
-func (h helpBox) End()         { h.Line(""); h.Sep() }
+func (h helpBox) End() { h.Line(""); h.Sep() }
 
 func (h helpBox) Rows(t ...string) {
 	for _, s := range t {
